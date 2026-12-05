@@ -16,10 +16,10 @@ var WidgetMetadata = {
   modules: [
     { id: "loadNew", title: "最新视频", description: "按发布时间排序", functionName: "loadNew", cacheDuration: 120, params: [{ name: "page", title: "页码", type: "page" }, { name: "count", title: "数量", type: "count" }] },
     { id: "loadHot", title: "热门视频", description: "按热度排序", functionName: "loadHot", cacheDuration: 120, params: [{ name: "page", title: "页码", type: "page" }, { name: "count", title: "数量", type: "count" }] },
-    { id: "loadCategory", title: "分类视频", functionName: "loadCategory", cacheDuration: 120, params: [
-      { name: "category", title: "栏目", type: "enumeration", value: "jp", enumOptions: [{ title: "日本", value: "jp" }, { title: "国产", value: "cn" }, { title: "欧美", value: "us" }, { title: "ONE 直播", value: "live" }] },
-      { name: "page", title: "页码", type: "page" }, { name: "count", title: "数量", type: "count" }
-    ] },
+    { id: "loadJp", title: "日本", functionName: "loadJp", cacheDuration: 120, params: [{ name: "page", title: "页码", type: "page" }, { name: "count", title: "数量", type: "count" }] },
+    { id: "loadCn", title: "国产", functionName: "loadCn", cacheDuration: 120, params: [{ name: "page", title: "页码", type: "page" }, { name: "count", title: "数量", type: "count" }] },
+    { id: "loadUs", title: "欧美", functionName: "loadUs", cacheDuration: 120, params: [{ name: "page", title: "页码", type: "page" }, { name: "count", title: "数量", type: "count" }] },
+    { id: "loadLive", title: "ONE 直播", functionName: "loadLive", cacheDuration: 120, params: [{ name: "page", title: "页码", type: "page" }, { name: "count", title: "数量", type: "count" }] },
     { id: "search", title: "搜索", functionName: "search", cacheDuration: 0, params: [{ name: "keyword", title: "关键词", type: "input" }, { name: "page", title: "页码", type: "page" }] },
     { id: "loadResource", title: "加载播放资源", functionName: "loadResource", type: "stream", cacheDuration: 0, params: [] }
   ]
@@ -132,6 +132,11 @@ function oneEpisodeList(a){if(Array.isArray(a.collection_list)&&a.collection_lis
 async function loadNew(params){params=params||{};return oneFeed("all",params.page||1,params.count||24,"published_at");}
 async function loadHot(params){params=params||{};return oneFeed("all",params.page||1,params.count||24,"like_number");}
 async function loadCategory(params){params=params||{};var category=String(params.category||"jp");if(["jp","cn","us","live"].indexOf(category)<0)category="jp";if(category==="live"){var rows=await oneCall("article/search",{keyword:"ONE直播",model_id:0,series_category:0,page:params.page||1,size:params.count||24});if(!Array.isArray(rows))throw new Error("ONE 回放目录格式无效");return rows.map(oneArticleItem);}return oneFeed(category,params.page||1,params.count||24,"published_at");}
+async function loadJp(params){params=params||{};return oneFeed("jp",params.page||1,params.count||24,"published_at");}
+async function loadCn(params){params=params||{};return oneFeed("cn",params.page||1,params.count||24,"published_at");}
+async function loadUs(params){params=params||{};return oneFeed("us",params.page||1,params.count||24,"published_at");}
+async function loadLive(params){params=params||{};var rows=await oneCall("article/search",{keyword:"ONE直播",model_id:0,series_category:0,page:params.page||1,size:params.count||24});if(!Array.isArray(rows))throw new Error("ONE 回放目录格式无效");return rows.map(oneArticleItem);}
+
 async function search(params){params=params||{};var q=String(params.keyword||params.query||"").trim();if(!q)return [];var page=Math.max(1,parseInt(params.page,10)||1),rows=await oneCall("article/search",{keyword:q,model_id:0,series_category:0,page:page,size:24});if(!Array.isArray(rows))throw new Error("ONE 搜索格式无效");return rows.map(oneArticleItem);}
 async function loadDetail(link){var id=oneIdFromLink(link),a=await oneArticle(id),eps=oneEpisodeList(a),live=oneStripLive(oneClean(a.title||a.video_name));var detail={id:id,type:"url",title:live.title||("ONE #"+id),link:"one://a/"+id,mediaType:"movie",coverUrl:oneBestImage(a),posterPath:oneBestImage(a),description:oneClean(a.description||a.video_name),episodeItems:[]};if(eps.length){detail.episodeItems=eps.map(function(ep,i){return {id:ep.id,type:"url",title:ep.name,link:"one://a/"+ep.id,mediaType:"movie",episode:i+1};});}return detail;}
 async function loadResource(params){params=params||{};var link=params.link||params.id||"",id;if(/^one:\/\/a\//.test(String(link)))id=oneIdFromLink(link);else if(/^\d+$/.test(String(link)))id=String(link);else if(/^one:\/\/a\//.test(String(params.videoUrl||"")))id=oneIdFromLink(params.videoUrl);else throw new Error("缺少 ONE 内容 ID");var a=await oneArticle(id),lines=oneVideoLines(a);if(!lines.length)throw new Error("当前内容没有可用的标准播放线路（加密 HLS 不作为普通直链返回）");return lines.map(function(l){return {name:l.name,description:l.description,url:l.url,playerType:"app",customHeaders:{"User-Agent":ONE_CFG.ua}};});}
