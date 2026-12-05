@@ -1,0 +1,14 @@
+{
+  "sites": [
+    {
+      "key": "one_yige",
+      "name": "ONE一个",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/Zhao-allen/ONE-BieCuiLe/main/ONE-BieCuiLe.js",
+      "searchable": 1,
+      "filterable": 1,
+      "changeable": 1
+    }
+  ],
+  "parses": []
+}
