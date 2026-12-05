@@ -4,7 +4,7 @@
       "key": "one_yige_drpy2",
       "name": "ONE一个（drpy2测试版）",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/hjdhnx/dr_py/main/libs/drpy2.min.js",
+      "api": "https://cdn.jsdelivr.net/gh/hjdhnx/dr_py@main/libs/drpy2.min.js",
       "ext": "https://raw.githubusercontent.com/Zhao-allen/ONE-BieCuiLe/main/ONE-drpy2.js",
       "searchable": 1,
       "filterable": 0,
