@@ -29,9 +29,13 @@
 
 ## 下载链接
 
-在 GitHub 文件页面点击 **Raw** 即可获取原始脚本。也可使用：
+在 GitHub 文件页面点击 **Raw** 即可获取原始脚本。
 
-`https://raw.githubusercontent.com/Zhao-allen/ONE-BieCuiLe/main/文件路径`
+也可以直接使用 Raw 下载地址：
+
+`https://raw.githubusercontent.com/Zhao-allen/-ForwardWidget-Plugins/main/文件路径`
+
+后续本仓库内的插件统一使用 `Zhao-allen/-ForwardWidget-Plugins` 作为 Raw 下载地址。
 
 ## 免责声明
 
