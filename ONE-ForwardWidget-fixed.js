@@ -17,7 +17,7 @@ var WidgetMetadata = {
     { id: "loadNew", title: "最新视频", description: "按发布时间排序", functionName: "loadNew", cacheDuration: 120, params: [{ name: "page", title: "页码", type: "page" }, { name: "count", title: "数量", type: "count" }] },
     { id: "loadHot", title: "热门视频", description: "按热度排序", functionName: "loadHot", cacheDuration: 120, params: [{ name: "page", title: "页码", type: "page" }, { name: "count", title: "数量", type: "count" }] },
     { id: "loadCategory", title: "分类视频", functionName: "loadCategory", cacheDuration: 120, params: [
-      { name: "category", title: "栏目", type: "enumeration", value: "jp", options: [{ title: "日本", value: "jp" }, { title: "国产", value: "cn" }, { title: "欧美", value: "us" }, { title: "ONE 直播", value: "live" }] },
+      { name: "category", title: "栏目", type: "enumeration", value: "jp", enumOptions: [{ title: "日本", value: "jp" }, { title: "国产", value: "cn" }, { title: "欧美", value: "us" }, { title: "ONE 直播", value: "live" }] },
       { name: "page", title: "页码", type: "page" }, { name: "count", title: "数量", type: "count" }
     ] },
     { id: "search", title: "搜索", functionName: "search", cacheDuration: 0, params: [{ name: "keyword", title: "关键词", type: "input" }, { name: "page", title: "页码", type: "page" }] },
